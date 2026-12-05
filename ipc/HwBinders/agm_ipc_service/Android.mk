@@ -5,6 +5,7 @@ LOCAL_MODULE        := vendor.qti.hardware.AGMIPC@1.0-impl
 LOCAL_MODULE_OWNER  := qti
 LOCAL_VENDOR_MODULE := true
 LOCAL_MULTILIB      := 64
+LOCAL_HEADER_LIBRARIES := libagm_headers
 
 LOCAL_CFLAGS        += -v -Wall
 LOCAL_C_INCLUDES    := $(TOP)/vendor/qcom/opensource/agm/ipc/HwBinders/agm_ipc_client/
@@ -38,6 +39,7 @@ LOCAL_VENDOR_MODULE        := true
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MODULE_OWNER         := qti
 LOCAL_MULTILIB             := 64
+LOCAL_HEADER_LIBRARIES := libagm_headers
 
 LOCAL_C_INCLUDES           := $(TOP)/vendor/qcom/opensource/agm/ipc/HwBinders/agm_ipc_client/
 LOCAL_SRC_FILES            := src/service.cpp
