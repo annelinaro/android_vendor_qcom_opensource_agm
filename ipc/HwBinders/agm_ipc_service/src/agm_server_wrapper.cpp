@@ -862,6 +862,38 @@ Return<int32_t> AGM::ipc_agm_set_params_to_acdb_tunnel(
     return ret;
 }
 
+Return<void> AGM::ipc_agm_get_params_from_acdb_tunnel(
+                                     const hidl_vec<uint8_t>& payload,
+                                     uint32_t size,
+                                     ipc_agm_get_params_from_acdb_tunnel_cb _hidl_cb) {
+    ALOGV("%s : size = %d\n", __func__, size);
+    uint8_t * payload_local = NULL;
+    size_t size_local = (size_t) size;
+    hidl_vec<uint8_t> payload_hidl;
+    int32_t ret = 0;
+    if (payload.size() < size) {
+        _hidl_cb(-EINVAL, payload_hidl, size);
+        return Void();
+    }
+    if (size_local) {
+        payload_local = (uint8_t *) calloc(1, size_local);
+        if (payload_local == NULL) {
+            ALOGE("%s: Cannot allocate memory for payload_local\n", __func__);
+            _hidl_cb(-ENOMEM, payload_hidl, size);
+            return Void();
+        }
+        memcpy(payload_local, payload.data(), size);
+    }
+    ret = agm_get_params_from_acdb_tunnel(payload_local, &size_local);
+    payload_hidl.resize(size_local);
+    if (payload_local)
+        memcpy(payload_hidl.data(), payload_local, size_local);
+    uint32_t size_hidl = (uint32_t) size_local;
+    _hidl_cb(ret, payload_hidl, size_hidl);
+    free(payload_local);
+    return Void();
+}
+
 Return<int32_t> AGM::ipc_agm_session_register_for_events(uint32_t session_id,
                                   const hidl_vec<AgmEventRegCfg>& evt_reg_cfg) {
     ALOGV("%s : session_id = %d\n", __func__, session_id);

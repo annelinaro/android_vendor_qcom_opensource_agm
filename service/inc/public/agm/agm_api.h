@@ -789,6 +789,7 @@ int agm_set_params_with_tag_to_acdb(uint32_t session_id, uint32_t aif_id,
  */
 
 int agm_set_params_to_acdb_tunnel(void *payload, size_t size);
+int agm_get_params_from_acdb_tunnel(void *payload, size_t *size);
 
 /**
   * \brief Open the session with specified session id.
