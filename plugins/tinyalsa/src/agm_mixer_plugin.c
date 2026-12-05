@@ -493,6 +493,7 @@ static int amp_get_be_info(struct amp_priv *amp_priv)
     int ret = 0, i;
 
     ret = agm_get_aif_info_list(NULL, &be_count);
+    AGM_LOGE("%s: aif_info_list ret %d count %zu\n", __func__, ret, be_count);
     if (ret || be_count == 0)
         return -EINVAL;
 
