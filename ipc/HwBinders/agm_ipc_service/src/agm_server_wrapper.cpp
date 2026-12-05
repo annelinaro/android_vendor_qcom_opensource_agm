@@ -1136,6 +1136,7 @@ Return<void> AGM::ipc_agm_get_aif_info_list(uint32_t num_aif_info,
     }
     size_t num_aif_info_ret = (size_t) num_aif_info;
     ret = agm_get_aif_info_list(aif_list, &num_aif_info_ret);
+    ALOGE("%s: aif_info_list ret %d count %zu\n", __func__, ret, num_aif_info_ret);
     aif_list_ret.resize(num_aif_info);
     if ( aif_list != NULL) {
         for (int i=0 ; i<num_aif_info ; i++) {
@@ -1581,6 +1582,7 @@ Return<void> AGM::ipc_agm_get_group_aif_info_list(uint32_t num_groups,
     }
     size_t num_aif_groups_ret = (size_t) num_groups;
     ret = agm_get_group_aif_info_list(aif_list, &num_aif_groups_ret);
+    ALOGE("%s: group_aif_info_list ret %d count %zu\n", __func__, ret, num_aif_groups_ret);
     aif_list_ret.resize(num_groups);
     if (aif_list != NULL) {
         for (int i = 0; i < num_groups ; i++) {
